@@ -30,6 +30,7 @@ modules:
         - webkitgtk6.0
         - webkit2gtk4.1
         - xpra
+        - xsetroot   # squint :1 root colour (dropped with the X11 session packages)
         - xterm
     remove:
       packages:
