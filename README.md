@@ -9,7 +9,6 @@ This custom image extends `ghcr.io/ublue-os/aurora-dx-nvidia-open:stable` with:
 - **RPMFusion repos** (free & nonfree) — for additional multimedia and software packages
 - **keyd** — keyboard remapping daemon for custom key bindings
 - **Development tools** — btrfs-assistant, gparted, snapper for filesystem management
-- **Desktop environment extras** — kwin-x11, plasma-workspace-x11 (X11 session support)
 - **Virtualization** — waydroid for Android app support
 - **Terminal & utilities** — ptyxis, x11vnc, xpra, xorgxrdp-glamor
 

@@ -6,24 +6,6 @@ base-image: ghcr.io/ublue-os/aurora-dx-nvidia-open
 image-version: stable
 
 modules:
-  # The upstream Aurora base is now Plasma 6.8 (it has no X11 session), but we need
-  # kwin-x11, which only exists at 6.7.5. Installing the 6.7.5 -x11 pins downgraded only
-  # kwin/plasma-workspace and left ~88 other packages at 6.8 (broken mix). So: downgrade
-  # EVERY 6.8 package to 6.7.5, and exclude 6.8 so later dnf steps can't pull it back.
-  # Remove this once X11 is handled differently (e.g. ~/sonic) or 6.8 is wanted.
-  - type: script
-    snippets:
-      - |
-        set -euo pipefail
-        mkdir -p /etc/dnf/libdnf5.conf.d
-        printf '[main]\nexcludepkgs=*-6.8.*,*:6.8.*\n' > /etc/dnf/libdnf5.conf.d/50-block-plasma-6.8.conf
-        PKGS=$(rpm -qa --qf '%{NAME} %{VERSION}\n' | awk '$2 ~ /^6\.8\.[0-9]+$/ {print $1"-6.7.5"}' | sort -u | tr '\n' ' ')
-        dnf5 install -y --allow-downgrade $PKGS
-        if rpm -qa --qf '%{NAME} %{VERSION}\n' | awk '$2 ~ /^6\.8\.[0-9]+$/' | grep .; then
-          echo "ERROR: Plasma 6.8 packages remain" >&2
-          exit 1
-        fi
-
   - type: dnf
     repos:
       # Built-in helper installs both rpmfusion-free and rpmfusion-nonfree
@@ -38,12 +20,8 @@ modules:
         - gparted
         - gstreamer1-plugin-gtk4
         - keyd
-        # Pinned: Fedora updates has Plasma 6.8, whose kwin/plasma-workspace *obsolete* the -x11
-        # packages, so an unpinned request pulls a partial 6.8 upgrade onto the 6.7 base (broken).
-        # Unpin/remove once the Aurora base itself moves to 6.8 (X11 then comes from ~/sonic).
-        - kwin-x11-6.7.5
+        # No -x11 packages: Aurora is on Plasma 6.8 (Wayland only); X11 comes from ~/sonic.
         - nemo
-        - plasma-workspace-x11-6.7.5
         - ptyxis
         - radeontop
         - snapper
@@ -156,7 +134,8 @@ modules:
         # need --nodigest/--nofiledigest; rpm -i is ostree-independent so it
         # still works in the bootc build.
         REALVNC_VER="7.15.1"
-        rpm -ivh --nodigest --nofiledigest "/usr/share/aurora-custom/rpms/VNC-Viewer-${REALVNC_VER}-Linux-x64.rpm"
+        # RPM 6 (Fedora 45) also requires a signature by default -> --nosignature.
+        rpm -ivh --nodigest --nofiledigest --nosignature "/usr/share/aurora-custom/rpms/VNC-Viewer-${REALVNC_VER}-Linux-x64.rpm"
         rm -rf /usr/share/aurora-custom/rpms
 
   - type: script
