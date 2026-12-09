@@ -126,7 +126,7 @@ modules:
         # NOTE: dnf5 replaces the old `rpm-ostree install` (which no longer
         # works in the bootc build context). --nogpgcheck mirrors the previous
         # unsigned-install behavior.
-        RUSTDESK_VER="1.4.6"
+        RUSTDESK_VER="1.5.3"
         dnf5 install -y --nogpgcheck "https://github.com/rustdesk/rustdesk/releases/download/${RUSTDESK_VER}/rustdesk-${RUSTDESK_VER}-0.x86_64.rpm"
 
         # RealVNC Classic Viewer (v7) — local copy in files/rpms/. The v8 "Connect
