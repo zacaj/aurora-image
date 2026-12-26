@@ -22,6 +22,7 @@ modules:
         - keyd
         # No -x11 packages: Aurora is on Plasma 6.8 (Wayland only); X11 comes from ~/sonic.
         - nemo
+        - perf       # CPU profiling (basalt / local LLM kernel work)
         - ptyxis
         - radeontop
         - snapper
